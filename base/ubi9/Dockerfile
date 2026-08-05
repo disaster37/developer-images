@@ -237,9 +237,9 @@ EOF
 RUN curl -fsSL https://opencode.ai/install | bash
 
 # GH github
-RUN dnf install 'dnf-command(config-manager)' &&\
+RUN dnf install -y 'dnf-command(config-manager)' &&\
     dnf config-manager --add-repo https://cli.github.com/packages/rpm/gh-cli.repo &&\
-    dnf install gh &&\
+    dnf install -y gh &&\
     dnf clean all
 
 
