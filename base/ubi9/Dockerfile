@@ -91,7 +91,7 @@ curl -L https://storage.googleapis.com/kubernetes-release/release/${KUBECTL_VERS
 chmod +x /usr/bin/kubectl
 
 curl -L https://github.com/cert-manager/cert-manager/releases/download/v1.0.4/kubectl-cert_manager-linux-amd64.tar.gz | tar -C /usr/local/bin -xz \
-chmod +x kubectl-cert_manager
+chmod +x /usr/local/bin/kubectl-cert_manager
 EOF
 
 ## oc
