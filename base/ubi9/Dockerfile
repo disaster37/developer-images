@@ -18,7 +18,8 @@ RUN dnf update -y && \
 
 # CLI tools for LLM
 RUN dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm \
-    && dnf install -y ripgrep fd-find tree \
+    && dnf install -y ripgrep fd-find \
+    && dnf install -y https://dl.fedoraproject.org/pub/epel/8/Everything/x86_64/Packages/t/tree-1.8.0-10.el8.x86_64.rpm \
     && dnf clean all
 
 # Python
