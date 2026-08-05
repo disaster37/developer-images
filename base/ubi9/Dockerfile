@@ -16,6 +16,11 @@ RUN dnf update -y && \
                    brotli compat-openssl11 && \
     dnf clean all
 
+# CLI tools for LLM
+RUN dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm \
+    && dnf install -y ripgrep fd-find tree \
+    && dnf clean all
+
 # Python
 RUN dnf -y install python3 python3-devel python3-setuptools python3-pip nss_wrapper && \
     dnf -y clean all --enablerepo='*'
@@ -24,6 +29,7 @@ RUN cd /usr/bin \
     && if [ ! -L pydoc ]; then ln -s pydoc3 pydoc; fi \
     && if [ ! -L python-config ]; then ln -s python3-config python-config; fi
 RUN pip install pylint yq
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
 
 ## direnv
 RUN <<EOF
@@ -228,6 +234,12 @@ EOF
 
 ## Opencode
 RUN curl -fsSL https://opencode.ai/install | bash
+
+# GH github
+RUN dnf install 'dnf-command(config-manager)' &&\
+    dnf config-manager --add-repo https://cli.github.com/packages/rpm/gh-cli.repo &&\
+    dnf install gh &&\
+    dnf clean all
 
 
 # Configure container engine

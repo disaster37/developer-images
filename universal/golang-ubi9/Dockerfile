@@ -39,6 +39,7 @@ go install honnef.co/go/tools/cmd/staticcheck@latest &&\
 go install golang.org/x/tools/cmd/gorename@latest &&\
 go install github.com/go-delve/delve/cmd/dlv@latest &&\
 go install golang.org/x/tools/gopls@latest &&\
+go install mvdan.cc/gofumpt@latest &&\
 cd /usr/local/go && wget -O- -nv https://raw.githubusercontent.com/golangci/golangci-lint/main/install.sh | sh -s v2.12.2
 
 chmod -R 1777 "$GOPATH"
