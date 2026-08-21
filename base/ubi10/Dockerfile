@@ -349,11 +349,11 @@ EOF
 ## Opencode
 RUN <<EOF
 set -euf -o pipefail
-OPENCODE_VERSION="v1.18.20"
+OPENCODE_VERSION="v1.18.21"
 TEMP_DIR="$(mktemp -d)"
 cd "${TEMP_DIR}"
 curl -fsSL "https://github.com/anomalyco/opencode/releases/download/${OPENCODE_VERSION}/opencode-linux-x64.tar.gz" -o opencode-linux-x64.tar.gz
-echo "8603214aa1e2e18f9312360c9360dfae6174f5cff6dc4f72b6045c80608af4d4  opencode-linux-x64.tar.gz" > SHA256SUMS
+echo "d910c3ed7613bb5791a328904615d41cc25b7d3a6b470e3199ab0426a995b38a  opencode-linux-x64.tar.gz" > SHA256SUMS
 sha256sum -c SHA256SUMS 2>&1 | grep OK
 tar xzf opencode-linux-x64.tar.gz
 mkdir -p /home/tooling/.opencode/bin

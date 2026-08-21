@@ -19,7 +19,7 @@ ENV PATH /usr/local/go/bin:$GOPATH/bin:$PATH
 
 RUN <<EOF
 set -euf -o pipefail
-GO_VERSION=1.26.3
+GO_VERSION=1.27.0
 mkdir -p /go /usr/local/go
 TEMP_DIR="$(mktemp -d)"
 cd "${TEMP_DIR}"
