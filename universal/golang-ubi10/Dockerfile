@@ -19,7 +19,7 @@ ENV PATH /usr/local/go/bin:$GOPATH/bin:$PATH
 
 RUN <<EOF
 set -euf -o pipefail
-GO_VERSION=1.27.0
+GO_VERSION=1.27.2
 mkdir -p /go /usr/local/go
 TEMP_DIR="$(mktemp -d)"
 cd "${TEMP_DIR}"
@@ -49,16 +49,7 @@ go install golang.org/x/tools/cmd/gorename@latest
 go install github.com/go-delve/delve/cmd/dlv@latest
 go install golang.org/x/tools/gopls@latest
 go install mvdan.cc/gofumpt@latest
-TEMP_DIR="$(mktemp -d)"
-cd "${TEMP_DIR}"
-curl -sSLO "https://github.com/golangci/golangci-lint/releases/download/v2.12.2/golangci-lint-2.12.2-linux-amd64.tar.gz"
-curl -sSLO "https://github.com/golangci/golangci-lint/releases/download/v2.12.2/golangci-lint-2.12.2-checksums.txt"
-sha256sum --ignore-missing -c "golangci-lint-2.12.2-checksums.txt" 2>&1 | grep OK
-tar xzf "golangci-lint-2.12.2-linux-amd64.tar.gz"
-mkdir -p /usr/local/go/bin
-install -m 0755 "golangci-lint-2.12.2-linux-amd64/golangci-lint" /usr/local/go/bin/golangci-lint
-cd -
-rm -rf "${TEMP_DIR}"
+cd /usr/local/go && wget -O- -nv https://raw.githubusercontent.com/golangci/golangci-lint/main/install.sh | sh -s v2.14.0
 
 chmod -R 1777 "$GOPATH"
 EOF
