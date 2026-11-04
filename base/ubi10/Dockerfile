@@ -349,7 +349,7 @@ EOF
 ## Opencode
 RUN <<EOF
 set -euf -o pipefail
-OPENCODE_VERSION="v1.18.21"
+OPENCODE_VERSION="v1.19.5"
 TEMP_DIR="$(mktemp -d)"
 cd "${TEMP_DIR}"
 curl -fsSL "https://github.com/anomalyco/opencode/releases/download/${OPENCODE_VERSION}/opencode-linux-x64.tar.gz" -o opencode-linux-x64.tar.gz
