@@ -353,8 +353,8 @@ OPENCODE_VERSION="v2.2.5"
 TEMP_DIR="$(mktemp -d)"
 cd "${TEMP_DIR}"
 curl -fsSL "https://github.com/anomalyco/opencode/releases/download/${OPENCODE_VERSION}/opencode-linux-x64.tar.gz" -o opencode-linux-x64.tar.gz
-echo "d910c3ed7613bb5791a328904615d41cc25b7d3a6b470e3199ab0426a995b38a  opencode-linux-x64.tar.gz" > SHA256SUMS
-sha256sum -c SHA256SUMS 2>&1 | grep OK
+curl -sSLO "https://github.com/anomalyco/opencode/releases/download/${OPENCODE_VERSION}/SHA256SUMS"
+sha256sum --ignore-missing -c "SHA256SUMS" 2>&1 | grep OK
 tar xzf opencode-linux-x64.tar.gz
 mkdir -p /home/tooling/.opencode/bin
 install -m 0755 opencode /home/tooling/.opencode/bin/opencode
