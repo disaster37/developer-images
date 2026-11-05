@@ -19,7 +19,7 @@ ENV PATH /usr/local/go/bin:$GOPATH/bin:$PATH
 
 RUN <<EOF
 set -euf -o pipefail
-GO_VERSION=1.27.2
+GO_VERSION=1.27.3
 mkdir -p /go /usr/local/go
 TEMP_DIR="$(mktemp -d)"
 cd "${TEMP_DIR}"
@@ -49,7 +49,7 @@ go install golang.org/x/tools/cmd/gorename@latest
 go install github.com/go-delve/delve/cmd/dlv@latest
 go install golang.org/x/tools/gopls@latest
 go install mvdan.cc/gofumpt@latest
-cd /usr/local/go && wget -O- -nv https://raw.githubusercontent.com/golangci/golangci-lint/main/install.sh | sh -s v2.14.0
+cd /usr/local/go && wget -O- -nv https://raw.githubusercontent.com/golangci/golangci-lint/main/install.sh | sh -s v2.15.0
 
 chmod -R 1777 "$GOPATH"
 EOF
