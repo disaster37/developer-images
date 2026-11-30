@@ -9,8 +9,11 @@ LABEL io.k8s.display-name="Java"
 ENV HOME=/home/tooling
 
 # Java
+# NOTE: get.sdkman.io regenerates this bootstrap script on every SDKMAN CLI
+# release. When SDKMAN is updated upstream the pinned SHA-256 below must be
+# refreshed, otherwise the checksum check fails.
 RUN curl -fsSL "https://get.sdkman.io/?rcupdate=false" -o /tmp/sdkman-install.sh \
-    && echo "e9ea5bde2e8b2725e69f70ab2fd5b03839d571df31231a726677e0161c8a40c1  /tmp/sdkman-install.sh" | sha256sum -c - 2>&1 | grep OK \
+    && echo "434360efbde4d2ee31940ff28130fc6ec66121f1e1afc84aa37504752c4babb0  /tmp/sdkman-install.sh" | sha256sum -c - 2>&1 | grep OK \
     && bash /tmp/sdkman-install.sh \
     && rm -f /tmp/sdkman-install.sh \
     && bash -c ". /home/tooling/.sdkman/bin/sdkman-init.sh \
