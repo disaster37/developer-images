@@ -354,10 +354,49 @@ cd -
 rm -rf "${TEMP_DIR}"
 EOF
 
-# Requirement for mcp
-RUN \
-    npm install -g @playwright/mcp@latest &&\
-    playwright-mcp install-browser chromium
+# Requirement for mcp (playwright for opencode)
+# Node.js/npm are not shipped with UBI10, so install them from the UBI repos.
+RUN dnf install -y nodejs nodejs-npm && \
+    dnf clean all
+
+# Playwright's `install-deps` does not support EL10, so Chromium's runtime
+# libraries are installed explicitly.
+# Browsers are stored in a shared location: the build runs with
+# HOME=/home/tooling while the image runs with HOME=/home/user, so the default
+# ~/.cache/ms-playwright path would not be found at runtime.
+# Default to the bundled Chromium (the MCP server defaults to the Chrome
+# channel, which is not installed) and to headless mode (no display in
+# containers); both can still be overridden from the opencode MCP config.
+ENV PLAYWRIGHT_BROWSERS_PATH=/usr/local/share/ms-playwright
+ENV PLAYWRIGHT_MCP_BROWSER=chromium
+ENV PLAYWRIGHT_MCP_HEADLESS=true
+RUN <<EOF
+set -euf -o pipefail
+dnf install -y \
+    alsa-lib \
+    at-spi2-atk \
+    at-spi2-core \
+    atk \
+    cairo \
+    cups-libs \
+    dbus-libs \
+    libdrm \
+    libX11 \
+    libXcomposite \
+    libXdamage \
+    libXext \
+    libXfixes \
+    libxkbcommon \
+    libXrandr \
+    libxcb \
+    mesa-libgbm \
+    nspr \
+    nss \
+    pango
+dnf clean all
+npm install -g @playwright/mcp@latest
+playwright-mcp install-browser chromium
+EOF
 
 # GH github
 RUN dnf install -y 'dnf-command(config-manager)' &&\
