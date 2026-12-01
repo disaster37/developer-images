@@ -97,6 +97,18 @@ EOF
 RUN <<EOF
 set -euf -o pipefail
 curl -fsSL https://dl.dagger.io/dagger/install.sh | DAGGER_VERSION=1.0.0-beta.30 BIN_DIR=/usr/local/bin sh
+mv /usr/local/bin/dagger /usr/local/bin/dagger1
+
+DAGGER_VERSION="v0.21.12"
+TEMP_DIR="$(mktemp -d)"
+cd "${TEMP_DIR}"
+curl -sSLO "https://github.com/dagger/dagger/releases/download/${DAGGER_VERSION}/dagger_${DAGGER_VERSION}_linux_amd64.tar.gz"
+curl -sSLO "https://github.com/dagger/dagger/releases/download/${DAGGER_VERSION}/checksums.txt"
+sha256sum --ignore-missing -c "checksums.txt" 2>&1 | grep OK
+tar xvz -f "dagger_${DAGGER_VERSION}_linux_amd64.tar.gz" -C /usr/local/bin --strip-components=0
+chmod +x /usr/local/bin/dagger
+cd -
+rm -rf "${TEMP_DIR}"
 EOF
 
 ## docker (docker-ce el10 repo confirmed available)
