@@ -408,6 +408,7 @@ dnf install -y \
 dnf clean all
 npm install -g @playwright/mcp@latest
 playwright-mcp install-browser chromium
+chmod -R 777 /usr/local/share/ms-playwright 
 EOF
 
 # GH github
