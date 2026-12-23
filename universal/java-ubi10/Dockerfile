@@ -13,7 +13,7 @@ ENV HOME=/home/tooling
 # release. When SDKMAN is updated upstream the pinned SHA-256 below must be
 # refreshed, otherwise the checksum check fails.
 RUN curl -fsSL "https://get.sdkman.io/?rcupdate=false" -o /tmp/sdkman-install.sh \
-    && echo "434360efbde4d2ee31940ff28130fc6ec66121f1e1afc84aa37504752c4babb0  /tmp/sdkman-install.sh" | sha256sum -c - 2>&1 | grep OK \
+    && echo "26ab700709ba5ed8eff1ec0e303da57ff4c4124b3508594baea171f76438c37b  /tmp/sdkman-install.sh" | sha256sum -c - 2>&1 | grep OK \
     && bash /tmp/sdkman-install.sh \
     && rm -f /tmp/sdkman-install.sh \
     && bash -c ". /home/tooling/.sdkman/bin/sdkman-init.sh \
