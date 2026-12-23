@@ -4,7 +4,7 @@ metadata:
 components:
   - name: tools
     container:
-      image: quay.io/webcenter/developer-image:golang-ubi9-latest
+      image: quay.io/webcenter/developer-image:golang-ubi10-latest
       env:
         - name: GOPATH
           value: /projects:/home/user/go

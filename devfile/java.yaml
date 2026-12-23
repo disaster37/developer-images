@@ -4,7 +4,7 @@ metadata:
 components:
   - name: tools
     container:
-      image: quay.io/webcenter/developer-image:java-ubi9-latest
+      image: quay.io/webcenter/developer-image:java-ubi10-latest
       env:
         - name: DOCKER_HOST
           value: tcp://localhost:2375

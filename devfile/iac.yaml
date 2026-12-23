@@ -7,7 +7,7 @@ components:
       size: 1Gi
   - name: tools
     container:
-      image: quay.io/webcenter/developer-image:golang-ubi9-latest
+      image: quay.io/webcenter/developer-image:golang-ubi10-latest
       memoryLimit: 2Gi
       cpuLimit: 2000m
       cpuRequest: 300m

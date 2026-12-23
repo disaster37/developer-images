@@ -96,19 +96,7 @@ EOF
 ## dagger.io
 RUN <<EOF
 set -euf -o pipefail
-curl -fsSL https://dl.dagger.io/dagger/install.sh | DAGGER_VERSION=1.0.0-beta.30 BIN_DIR=/usr/local/bin sh
-mv /usr/local/bin/dagger /usr/local/bin/dagger1
-
-DAGGER_VERSION="v0.21.12"
-TEMP_DIR="$(mktemp -d)"
-cd "${TEMP_DIR}"
-curl -sSLO "https://github.com/dagger/dagger/releases/download/${DAGGER_VERSION}/dagger_${DAGGER_VERSION}_linux_amd64.tar.gz"
-curl -sSLO "https://github.com/dagger/dagger/releases/download/${DAGGER_VERSION}/checksums.txt"
-sha256sum --ignore-missing -c "checksums.txt" 2>&1 | grep OK
-tar xvz -f "dagger_${DAGGER_VERSION}_linux_amd64.tar.gz" -C /usr/local/bin --strip-components=0
-chmod +x /usr/local/bin/dagger
-cd -
-rm -rf "${TEMP_DIR}"
+curl -fsSL https://dl.dagger.io/dagger/install.sh | DAGGER_VERSION=1.0.0 BIN_DIR=/usr/local/bin sh
 EOF
 
 ## docker (docker-ce el10 repo confirmed available)
@@ -352,7 +340,7 @@ EOF
 ## Opencode
 RUN <<EOF
 set -euf -o pipefail
-OPENCODE_VERSION="v2.4.3"
+OPENCODE_VERSION="v2.6.7"
 TEMP_DIR="$(mktemp -d)"
 cd "${TEMP_DIR}"
 curl -fsSL "https://github.com/anomalyco/opencode/releases/download/${OPENCODE_VERSION}/opencode-linux-x64.tar.gz" -o opencode-linux-x64.tar.gz
@@ -366,6 +354,9 @@ cd -
 rm -rf "${TEMP_DIR}"
 EOF
 
+## Headroom (LLM context compression wrapper for opencode)
+RUN pip install "headroom-ai[all]"
+
 # Requirement for mcp (playwright for opencode)
 # Node.js/npm are not shipped with UBI10, so install them from the UBI repos.
 RUN dnf install -y nodejs nodejs-npm && \
@@ -376,12 +367,7 @@ RUN dnf install -y nodejs nodejs-npm && \
 # Browsers are stored in a shared location: the build runs with
 # HOME=/home/tooling while the image runs with HOME=/home/user, so the default
 # ~/.cache/ms-playwright path would not be found at runtime.
-# Default to the bundled Chromium (the MCP server defaults to the Chrome
-# channel, which is not installed) and to headless mode (no display in
-# containers); both can still be overridden from the opencode MCP config.
 ENV PLAYWRIGHT_BROWSERS_PATH=/usr/local/share/ms-playwright
-ENV PLAYWRIGHT_MCP_BROWSER=chromium
-ENV PLAYWRIGHT_MCP_HEADLESS=true
 RUN <<EOF
 set -euf -o pipefail
 dnf install -y \
@@ -407,9 +393,34 @@ dnf install -y \
     pango
 dnf clean all
 npm install -g @playwright/mcp@latest
-playwright-mcp install-browser chromium
-chmod -R 777 /usr/local/share/ms-playwright 
+# Use the standard Playwright installer to download the bundled Chromium.
+# `playwright-mcp install-browser` is not a reliable install command.
+npx playwright install chromium
+chmod -R 777 /usr/local/share/ms-playwright
 EOF
+
+# Playwright MCP defaults to the "chrome" channel, which looks for Google Chrome
+# at /opt/google/chrome/chrome — not installed in this image. This config file
+# forces the bundled Chromium (no channel) in headless mode. It is placed in a
+# well-known location and referenced via PLAYWRIGHT_MCP_CONFIG so it applies
+# regardless of how the MCP server is launched by opencode.
+RUN <<EOF
+set -euf -o pipefail
+mkdir -p /etc/playwright-mcp
+cat > /etc/playwright-mcp/config.json <<'JSON'
+{
+  "browser": {
+    "browserName": "chromium",
+    "launchOptions": {
+      "headless": true,
+      "args": ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"]
+    }
+  }
+}
+JSON
+chmod 644 /etc/playwright-mcp/config.json
+EOF
+ENV PLAYWRIGHT_MCP_CONFIG=/etc/playwright-mcp/config.json
 
 # GH github
 RUN dnf install -y 'dnf-command(config-manager)' &&\
